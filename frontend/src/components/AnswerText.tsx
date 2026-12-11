@@ -21,7 +21,7 @@ function Marker({ n, citation }: { n: number; citation?: Citation }) {
       rel="noreferrer"
       title={`${citationLabel(citation)} (opens the filing on EDGAR)`}
       aria-label={`Source ${n}: ${citationLabel(citation)}`}
-      className="mx-0.5 inline-flex h-5 min-w-5 -translate-y-0.5 items-center justify-center rounded bg-blue-50 px-1 align-baseline text-xs font-semibold text-blue-700 ring-1 ring-blue-200 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-blue-600"
+      className="mx-0.5 inline-flex h-[18px] min-w-[18px] -translate-y-px items-center justify-center rounded bg-navy-50 px-1 align-baseline text-[11px] font-semibold text-navy-700 tabular-nums ring-1 ring-navy-200 ring-inset hover:bg-navy-100 hover:ring-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600"
     >
       {n}
     </a>
@@ -84,12 +84,12 @@ export function AnswerText({
 }) {
   const byN = new Map(citations.map((c) => [c.n, c]));
   return (
-    <p className="leading-relaxed whitespace-pre-wrap">
+    <p className="leading-7 whitespace-pre-wrap">
       {segments(text, unsupported).map((seg, i) =>
         seg.flag ? (
           <span
             key={i}
-            className="rounded-sm bg-amber-50 underline decoration-amber-500 decoration-wavy underline-offset-4"
+            className="rounded-sm bg-amber-50 underline decoration-amber-500 decoration-wavy underline-offset-[5px]"
             title={`Not found in the cited sources: ${seg.flag.numbers.join(", ")}`}
           >
             {withMarkers(seg.text, byN, `s${i}`)}

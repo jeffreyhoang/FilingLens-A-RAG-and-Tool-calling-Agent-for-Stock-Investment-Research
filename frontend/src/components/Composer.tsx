@@ -29,11 +29,12 @@ export function Composer({
 
   const remaining = MAX_QUESTION_CHARS - text.length;
   return (
-    <form onSubmit={submit} className="flex items-end gap-2">
+    <form onSubmit={submit}>
       <label htmlFor="question" className="sr-only">
         Ask about a company's filings
       </label>
-      <div className="relative flex-1">
+      {/* The box draws the focus ring, so the textarea inside it doesn't */}
+      <div className="flex items-end gap-2 rounded-xl border border-slate-300 bg-white p-2 shadow-sm transition-shadow focus-within:border-navy-500 focus-within:ring-4 focus-within:ring-navy-100">
         <textarea
           id="question"
           value={text}
@@ -42,21 +43,24 @@ export function Composer({
           maxLength={MAX_QUESTION_CHARS}
           rows={2}
           placeholder="Ask about a company's 10-K or 10-Q filings…"
-          className="block w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 focus:outline-none"
+          className="block min-w-0 flex-1 resize-none bg-transparent px-2 py-1.5 text-base leading-6 text-slate-900 placeholder:text-slate-400 focus:outline-none"
         />
-        {remaining <= 100 && (
-          <span className="pointer-events-none absolute right-2 bottom-1 text-xs text-slate-500">
-            {remaining}
-          </span>
-        )}
+        <div className="flex shrink-0 items-center gap-3">
+          {remaining <= 100 && (
+            <span className="text-xs text-slate-500 tabular-nums">{remaining}</span>
+          )}
+          <button
+            type="submit"
+            disabled={!canSend}
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-navy-800 px-4 text-sm font-semibold text-white transition-colors hover:bg-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
+          >
+            Send
+            <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden>
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </button>
+        </div>
       </div>
-      <button
-        type="submit"
-        disabled={!canSend}
-        className="h-11 shrink-0 rounded-xl bg-blue-600 px-4 font-medium text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:bg-slate-300"
-      >
-        Send
-      </button>
     </form>
   );
 }

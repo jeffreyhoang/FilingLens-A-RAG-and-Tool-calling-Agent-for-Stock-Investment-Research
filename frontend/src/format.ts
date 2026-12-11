@@ -72,15 +72,15 @@ export function routeLabel(route: Route): string {
   return ROUTE_NAMES[route];
 }
 
-/** "AAPL · FY2024", or "" when the router set no filters. */
-export function filtersLabel(filters: SearchFilters): string {
+/** ["AAPL", "FY2024"], or [] when the router set no filters. */
+export function filterParts(filters: SearchFilters): string[] {
   const parts = [
     filters.ticker,
     filters.fiscal_year != null || filters.fiscal_period
       ? periodLabel(filters.fiscal_year, filters.fiscal_period)
       : null,
   ];
-  return parts.filter(Boolean).join(" · ");
+  return parts.filter((p): p is string => Boolean(p));
 }
 
 /** What a citation points to, in a few words. */

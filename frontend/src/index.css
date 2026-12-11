@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* Navy carries the brand and the actions. Amber (warnings), rose (errors and
+   negative figures) and emerald (connected) keep their usual meanings. */
+@theme {
+  --color-navy-50: #f1f5fa;
+  --color-navy-100: #e0e8f2;
+  --color-navy-200: #c3d3e6;
+  --color-navy-300: #97b2d3;
+  --color-navy-400: #658cbb;
+  --color-navy-500: #436ea3;
+  --color-navy-600: #335787;
+  --color-navy-700: #2a466e;
+  --color-navy-800: #1f3554;
+  --color-navy-900: #15253d;
+  --color-navy-950: #0c1628;
+  --color-canvas: #f3f5f8;
+}
+
 html,
 body,
 #root {
@@ -7,7 +24,7 @@ body,
 }
 
 body {
-  background-color: var(--color-slate-50);
-  color: var(--color-slate-900);
+  background-color: var(--color-canvas);
+  color: var(--color-slate-800);
   -webkit-font-smoothing: antialiased;
 }

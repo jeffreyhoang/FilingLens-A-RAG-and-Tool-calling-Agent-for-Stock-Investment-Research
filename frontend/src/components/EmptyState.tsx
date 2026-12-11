@@ -6,25 +6,67 @@ const EXAMPLES = [
   "How did Microsoft's operating income change in fiscal 2024, and what drove it?",
 ];
 
-const COMPANIES = "Apple, Microsoft, Alphabet, Amazon, Netflix, NVIDIA, Tesla, Cisco, Oracle and Adobe";
+// The companies in data/companies.json
+const COMPANIES: [string, string][] = [
+  ["AAPL", "Apple"],
+  ["MSFT", "Microsoft"],
+  ["GOOGL", "Alphabet"],
+  ["AMZN", "Amazon"],
+  ["NFLX", "Netflix"],
+  ["NVDA", "NVIDIA"],
+  ["TSLA", "Tesla"],
+  ["CSCO", "Cisco"],
+  ["ORCL", "Oracle"],
+  ["ADBE", "Adobe"],
+];
 
 export function EmptyState({ onPick }: { onPick: (question: string) => void }) {
   return (
-    <div className="mx-auto max-w-xl py-8 text-center sm:py-14">
-      <h2 className="text-xl font-semibold text-slate-900">Ask about a company's filings</h2>
-      <p className="mt-2 text-sm text-slate-600">
-        Answers come from 10-K and 10-Q filings for {COMPANIES}, fiscal 2016 onward, with
-        citations to the filing.
-      </p>
-      <ul className="mt-6 space-y-2 text-left">
+    <div className="mx-auto max-w-2xl py-4 sm:py-10">
+      <div className="text-center">
+        <p className="text-xs font-semibold tracking-widest text-navy-600 uppercase">
+          SEC filings research
+        </p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-navy-950 sm:text-3xl">
+          Ask about a company's filings
+        </h2>
+        <p className="mx-auto mt-3 max-w-lg text-[15px] leading-6 text-slate-600">
+          Answers come from 10-K and 10-Q filings, fiscal 2016 onward, with citations to the
+          filing.
+        </p>
+      </div>
+
+      <h3 className="sr-only">Companies covered</h3>
+      <ul className="mt-6 flex flex-wrap justify-center gap-2">
+        {COMPANIES.map(([ticker, name]) => (
+          <li
+            key={ticker}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs shadow-xs"
+          >
+            <span className="font-semibold tracking-wide text-navy-800">{ticker}</span>
+            <span className="text-slate-500">{name}</span>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className="mt-10 mb-3 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        Try a question
+      </h3>
+      <ul className="space-y-2">
         {EXAMPLES.map((q) => (
           <li key={q}>
             <button
               type="button"
               onClick={() => onPick(q)}
-              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-left text-sm text-slate-700 shadow-sm hover:border-blue-300 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600"
+              className="group flex w-full items-center justify-between gap-4 rounded-lg border border-slate-200 bg-white px-4 py-3 text-left text-sm leading-6 text-slate-700 shadow-xs transition-colors hover:border-navy-300 hover:bg-navy-50 hover:text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
             >
               {q}
+              <span
+                aria-hidden
+                className="text-slate-300 transition group-hover:translate-x-0.5 group-hover:text-navy-500"
+              >
+                →
+              </span>
             </button>
           </li>
         ))}
