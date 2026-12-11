@@ -141,7 +141,10 @@ export default function App() {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto">
+      {/* relative: screen-reader-only text (position: absolute) inside the chat
+          must be placed in this scroll box, or it stretches the page below the
+          composer and the whole page scrolls */}
+      <main className="relative flex-1 overflow-y-auto">
         <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6" aria-live="polite">
           {turns.length === 0 && !loading ? (
             <EmptyState onPick={send} />
