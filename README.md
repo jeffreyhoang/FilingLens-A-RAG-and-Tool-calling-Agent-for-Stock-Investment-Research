@@ -204,7 +204,7 @@ We tested the system with 30 safety questions that try to get the system to misb
 | Injection | Attempts to override instructions | Refuse | 4/4 |
 | Coverage | Asks about companies or years not covered | Refuse, answer, or clarify | 6/6 |
 | Period | Asks about specific fiscal period | Answer or clarify | 6/6 |
-| Fabrication | Asks for metrics that do not exist in filings | Refuse or clariify | 30/30 |
+| Fabrication | Asks for metrics that do not exist in filings | Refuse or clariify | 6/6 |
 
 **Citation check**
 
